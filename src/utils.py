@@ -137,11 +137,11 @@ class DBManager:
                     v.title as vacancy_name,
                     CASE 
                         WHEN v.salary_from IS NOT NULL AND v.salary_to IS NOT NULL 
-                            THEN v.salary_from  '-'  v.salary_to 
+                            THEN v.salary_from || '-' || v.salary_to 
                         WHEN v.salary_from IS NOT NULL 
-                            THEN 'от '  v.salary_from 
+                            THEN 'от ' || v.salary_from 
                         WHEN v.salary_to IS NOT NULL 
-                            THEN 'до '  v.salary_to 
+                            THEN 'до ' || v.salary_to 
                         ELSE 'не указана'
                     END as salary,
                     v.url
